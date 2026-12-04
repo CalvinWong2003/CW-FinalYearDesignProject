@@ -264,7 +264,7 @@ MonoBehaviour:
   currentFloor: 1
   gridWidth: 50
   gridLength: 50
-  wallHeight: 10
+  wallHeight: 15
   biomeThemes:
   - themeName: Overworld
     themeSelectionWeight: 1
@@ -312,8 +312,8 @@ MonoBehaviour:
     blockPatches:
     - blockName: Coal Ore
       blockPrefab: {fileID: 2341019137930940441, guid: 40e72f15f2a9c724e9af017391ff09d5, type: 3}
-      patchCoverage: 0.5
-      veinScale: 0.25
+      patchCoverage: 0.2
+      veinScale: 0.4
     - blockName: Iron Ore
       blockPrefab: {fileID: 8772458302475234718, guid: 1ed1174ff16405c428de25d7165d7bf0, type: 3}
       patchCoverage: 0.2
@@ -371,10 +371,10 @@ MonoBehaviour:
     mobPool:
     - mobName: Zombies
       mobPrefab: {fileID: 0}
-      spawnWeight: 0
+      spawnWeight: 1
     - mobName: Skeletons
       mobPrefab: {fileID: 0}
-      spawnWeight: 0
+      spawnWeight: 1
     - mobName: Creepers
       mobPrefab: {fileID: 0}
       spawnWeight: 0
@@ -387,11 +387,11 @@ MonoBehaviour:
     blockPatches:
     - blockName: Deepslate Coal Ore
       blockPrefab: {fileID: 578482470324113262, guid: 302ef03595f10b745baedf52e35aacd6, type: 3}
-      patchCoverage: 0.3
-      veinScale: 0.2
+      patchCoverage: 0.2
+      veinScale: 0.4
     - blockName: Deepslate Iron Ore
       blockPrefab: {fileID: 8544918995502307486, guid: 72597e3931ff29342815af4a989dd383, type: 3}
-      patchCoverage: 0.5
+      patchCoverage: 0.2
       veinScale: 0.4
     - blockName: Deepslate Gold Ore
       blockPrefab: {fileID: 9120485822033290488, guid: 3b96e6c862891584c8d777174005e74b, type: 3}
@@ -418,10 +418,10 @@ MonoBehaviour:
     mobPool:
     - mobName: Zombies
       mobPrefab: {fileID: 0}
-      spawnWeight: 0
+      spawnWeight: 1
     - mobName: Skeletons
       mobPrefab: {fileID: 0}
-      spawnWeight: 0
+      spawnWeight: 1
     - mobName: Creepers
       mobPrefab: {fileID: 0}
       spawnWeight: 0

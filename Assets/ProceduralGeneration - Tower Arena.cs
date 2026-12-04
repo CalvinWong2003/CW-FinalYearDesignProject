@@ -85,7 +85,7 @@ public class TowerGeneratorScript : MonoBehaviour
     [Min(3)] public int gridLength = 30;
 
     [Header("Wall Settings")]
-    [Range(1, 10)] public int wallHeight = 10;
+    [Range(1, 15)] public int wallHeight = 15;
 
     [Header("Biome Theming System")]
     public List<BiomeTheme> biomeThemes = new List<BiomeTheme>();
