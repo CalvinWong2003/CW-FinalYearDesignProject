@@ -16,7 +16,7 @@ public class PlayerEntity : MonoBehaviour, IEntityStats, IExperienceReceiver
     [SerializeField] private float baseAttackDamage = 5f;
     [SerializeField] private float baseAttackSpeed = 1.2f;
     [SerializeField] private float baseAttackRange = 1.5f;
-    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float movementSpeed = 5f;
 
     [Header("Equipment")]
     [SerializeField] private WeaponData equippedWeapon;
@@ -24,8 +24,8 @@ public class PlayerEntity : MonoBehaviour, IEntityStats, IExperienceReceiver
     [SerializeField] private Transform weaponHandSocket;
 
     [Header("Progression")]
-    [SerializeField] private int expPoints = 0;
-    [SerializeField] private int expToNextLevel = 100;
+    [SerializeField] private float expPoints = 0f;
+    [SerializeField] private float expToNextLevel = 100f;
 
     private float nextAttackTime = 0f;
     private GameObject currentWeaponModel;
@@ -43,22 +43,12 @@ public class PlayerEntity : MonoBehaviour, IEntityStats, IExperienceReceiver
     public float AttackDamage => equippedWeapon != null ? equippedWeapon.attackDamage : baseAttackDamage;
     public float AttackRange => equippedWeapon != null ? equippedWeapon.attackRange : baseAttackRange;
     public float AttackSpeed => equippedWeapon != null ? equippedWeapon.attackSpeed : baseAttackSpeed;
-    public float MoveSpeed => moveSpeed;
+    public float MovementSpeed => movementSpeed;
 
     public WeaponData EquippedWeapon => equippedWeapon;
 
-    public int ExpPoints => expPoints;
-    public int ExpToNextLevel => expToNextLevel;
-
-    private void Awake()
-    {
-        currentHealth = maxHealth;
-
-        if (equippedWeapon != null)
-        {
-            EquipWeapon(equippedWeapon);
-        }
-    }
+    public float ExpPoints => expPoints;
+    public float ExpToNextLevel => expToNextLevel;
 
     /// <summary>
     /// Equips a new weapon asset, updating AttackDamage, AttackRange, AttackSpeed, and optional 3D model.
@@ -126,7 +116,7 @@ public class PlayerEntity : MonoBehaviour, IEntityStats, IExperienceReceiver
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
     }
 
-    public void GainExp(int amount)
+    public void GainExp(float amount)
     {
         if (amount <= 0) return;
 
@@ -164,7 +154,15 @@ public class PlayerEntity : MonoBehaviour, IEntityStats, IExperienceReceiver
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, AttackRange);
     }
+    private void Awake()
+    {
+        currentHealth = maxHealth;
 
+        if (equippedWeapon != null)
+        {
+            EquipWeapon(equippedWeapon);
+        }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -175,25 +173,44 @@ public class PlayerEntity : MonoBehaviour, IEntityStats, IExperienceReceiver
     void Update()
     {
         PlayerMovement();
+
+        if(Input.GetMouseButtonDown(0) && equippedWeapon != null && equippedWeapon.weaponType == WeaponType.Melee)
+        {
+            // For testing, attack the first enemy found in the scene
+            MobEntity enemy = FindObjectOfType<MobEntity>();
+            if (enemy != null)
+            {
+                Attack(enemy);
+            }
+        }
+        if(Input.GetMouseButtonDown(1) && equippedWeapon != null && equippedWeapon.weaponType == WeaponType.Ranged)
+        {
+            // For testing, attack the first enemy found in the scene
+            MobEntity enemy = FindObjectOfType<MobEntity>();
+            if (enemy != null)
+            {
+                Attack(enemy);
+            }
+        }
     }
 
     public void PlayerMovement()
     {
         if(Input.GetKey(KeyCode.W))
         {
-            transform.Translate(Vector3.forward * MoveSpeed * Time.deltaTime);
+            transform.Translate(Vector3.forward * MovementSpeed * Time.deltaTime);
         }
         if (Input.GetKey(KeyCode.S))
         {
-            transform.Translate(Vector3.back * MoveSpeed * Time.deltaTime);
+            transform.Translate(Vector3.back * MovementSpeed * Time.deltaTime);
         }
         if (Input.GetKey(KeyCode.A))
         {
-            transform.Translate(Vector3.left * MoveSpeed * Time.deltaTime);
+            transform.Translate(Vector3.left * MovementSpeed * Time.deltaTime);
         }
         if (Input.GetKey(KeyCode.D))
         {
-            transform.Translate(Vector3.right * MoveSpeed * Time.deltaTime);
+            transform.Translate(Vector3.right * MovementSpeed * Time.deltaTime);
         }
     }
 }

@@ -2,6 +2,6 @@ using UnityEngine;
 
 public interface IExperienceReceiver
 {
-    int ExpToNextLevel { get; }
+    float ExpToNextLevel { get; }
     void GainExp(float amount);
 }

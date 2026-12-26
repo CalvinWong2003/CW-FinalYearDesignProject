@@ -1,7 +1,7 @@
 using System.Security.Principal;
 using UnityEngine;
 
-public class MobUI : MonoBehaviour, IEntityStats
+public class MobEntity : MonoBehaviour, IEntityStats
 {
     [Header("Identity")]
     [SerializeField] private string entityName = "Zombie";
@@ -20,7 +20,7 @@ public class MobUI : MonoBehaviour, IEntityStats
 
     [Header("Rewards")]
     [Tooltip("EXP points granted to the player when this mob is defeated")]
-    [SerializeField] private int expReward = 25;
+    [SerializeField] private float expReward = 25f;
 
     private float nextAttackTime = 0f;
 
@@ -36,9 +36,9 @@ public class MobUI : MonoBehaviour, IEntityStats
     public float AttackDamage => attackDamage;
     public float AttackSpeed => attackSpeed;
     public float AttackRange => attackRange;
-    public float MoveSpeed => movementSpeed;
+    public float MovementSpeed => movementSpeed;
 
-    public int ExpPoints => expReward;
+    public float ExpPoints => expReward;
 
     private void Awake()
     {
@@ -107,6 +107,9 @@ public class MobUI : MonoBehaviour, IEntityStats
     // Update is called once per frame
     void Update()
     {
-        
+        if(!IsAlive) return;
+
+        // Optional: Add simple AI behavior for the mob to move towards the player or attack if in range
+
     }
 }

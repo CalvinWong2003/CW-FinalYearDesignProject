@@ -548,7 +548,7 @@ public class TowerGeneratorScript : MonoBehaviour
                             int surfaceY = heightMap[x, z];
                             Vector3 spawnWorldPos = new Vector3(x, surfaceY + 1.0f, z);
                             GameObject mobObj = Instantiate(selectedMobPrefab, spawnWorldPos, Quaternion.identity, transform);
-                            if(mobObj.TryGetComponent(out MobUI mobStats))
+                            if(mobObj.TryGetComponent(out MobEntity mobStats))
                             {
                                 mobStats.ScaleForFloor(currentFloor);
                             }

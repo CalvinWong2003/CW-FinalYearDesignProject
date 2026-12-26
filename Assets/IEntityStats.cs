@@ -19,8 +19,7 @@ public interface IEntityStats
     float AttackRange { get; } // Distance in Unity units (blocks)
 
     //Experience points and leveling
-    int ExpPoints { get; }
-    int ExpToNextLevel { get; }
+    float ExpPoints { get; }
 
     //Core Combat Actions
     void Attack(IEntityStats target);
